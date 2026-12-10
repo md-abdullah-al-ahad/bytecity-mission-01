@@ -292,3 +292,17 @@ def test_unknown_session_and_unknown_account() -> None:
     ev_internal_ok["rail"] = "INTERNAL"
     ev_internal_ok["counterparty"]["account_id"] = "A-102"
     validate_session_and_account(ev_internal_ok, sess)
+
+
+def test_received_at_earlier_than_ts_raises_invalid_field() -> None:
+    ev = _transfer()
+    ev["ts"] = "2026-12-10T22:05:00+06:00"
+    ev["received_at"] = "2026-12-10T22:04:59+06:00"
+    with pytest.raises(ValidationError) as exc:
+        validate_event(ev)
+    assert exc.value.status_code == 400
+    assert exc.value.code == "INVALID_FIELD"
+
+    # Equal ts and received_at remains valid
+    ev["received_at"] = "2026-12-10T22:05:00+06:00"
+    assert isinstance(validate_event(ev), int)

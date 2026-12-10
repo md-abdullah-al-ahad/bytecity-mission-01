@@ -1,0 +1,166 @@
+{
+ "night": "H-12",
+ "path": "main",
+ "waves": [],
+ "saved_reference": null,
+ "saved_if_answered": null,
+ "night_taka": null,
+ "deliveries": [
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H12-ISO-BETA",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "received_at": "2026-12-10T22:00:00+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-SHARED",
+       "customer_id": "C-SHARED",
+       "balance": 200000
+      }
+     ],
+     "rules": {
+      "version": "R-1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "R-SHARED-01",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is at least 90000 Taka, and the number of earlier outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 30 minutes before this event is at least 5, decline it as an account takeover, freeze the account, and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H12-ISO-BETA",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:02:30+06:00",
+    "received_at": "2026-12-10T22:02:30+06:00",
+    "customer": {
+     "id": "C-SHARED",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1000,
+     "last_active_days": 1
+    },
+    "account_id": "A-SHARED",
+    "amount": 25000,
+    "rail": "NPSB",
+    "device_id": "D-SHARED",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-SHARED",
+     "bank": "EBL",
+     "name": "SharedPayee",
+     "first_seen": null
+    },
+    "memo": "beta clean 1"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 175000,
+    "facts": {
+     "f.out_count_30m": 0
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_count_30m=0."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H12-ISO-BETA",
+    "seq": 3,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:04:00+06:00",
+    "received_at": "2026-12-10T22:04:00+06:00",
+    "customer": {
+     "id": "C-SHARED",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1000,
+     "last_active_days": 1
+    },
+    "account_id": "A-SHARED",
+    "amount": 30000,
+    "rail": "NPSB",
+    "device_id": "D-SHARED",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-SHARED",
+     "bank": "EBL",
+     "name": "SharedPayee",
+     "first_seen": null
+    },
+    "memo": "beta clean 2 after alpha froze A-SHARED"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 145000,
+    "facts": {
+     "f.out_count_30m": 1
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_count_30m=1."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H12-ISO-BETA",
+    "seq": 4,
+    "type": "SESSION_END",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00"
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "night": "H-07",
+ "path": "main",
+ "waves": [
+  {
+   "kind": "drop",
+   "dropped": [
+    3
+   ],
+   "next_seq": 4
+  },
+  {
+   "kind": "drop",
+   "dropped": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "next_seq": 11
+  }
+ ],
+ "saved_reference": null,
+ "saved_if_answered": null,
+ "night_taka": null,
+ "deliveries": [
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H07-DROP",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "received_at": "2026-12-10T22:00:00+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-701",
+       "customer_id": "C-701",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "R-H07",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "R-DROP",
+        "priority": 10,
+        "enabled": true,
+        "text": "If either the customer's SIM was swapped 60 minutes ago or less, or the number of earlier outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 30 minutes before this event is at least 2, decline it as an account takeover, freeze the account, and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H07-DROP",
+    "seq": 2,
+    "type": "LOGIN",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "received_at": "2026-12-10T22:01:00+06:00",
+    "customer": {
+     "id": "C-701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 600,
+     "last_active_days": 1
+    },
+    "device_id": "D-701",
+    "geo": "Dhaka",
+    "success": true
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "gap_after_drop",
+   "sleep_after_ms": 4200,
+   "event": {
+    "session_id": "S-H07-DROP",
+    "seq": 4,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:04:00+06:00",
+    "received_at": "2026-12-10T22:04:01+06:00",
+    "customer": {
+     "id": "C-701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 600,
+     "last_active_days": 1
+    },
+    "account_id": "A-701",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-701",
+     "bank": "EBL",
+     "name": "Shop1",
+     "first_seen": null
+    },
+    "memo": "after single drop"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 90000,
+    "facts": {
+     "f.mins_since_sim_swap": null,
+     "f.out_count_30m": 0
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.mins_since_sim_swap=null, f.out_count_30m=0."
+   }
+  },
+  {
+   "wave": "stale",
+   "event": {
+    "session_id": "S-H07-DROP",
+    "seq": 3,
+    "type": "SIM_SWAP",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "received_at": "2026-12-10T22:04:09+06:00",
+    "customer": {
+     "id": "C-701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 600,
+     "last_active_days": 1
+    }
+   },
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "wave": "stale",
+   "event": {
+    "session_id": "S-H07-DROP",
+    "seq": 3,
+    "type": "SIM_SWAP",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "received_at": "2026-12-10T22:04:09+06:00",
+    "customer": {
+     "id": "C-701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 600,
+     "last_active_days": 1
+    }
+   },
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "wave": "gap_after_drop",
+   "sleep_after_ms": 4200,
+   "event": {
+    "session_id": "S-H07-DROP",
+    "seq": 11,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:15:00+06:00",
+    "received_at": "2026-12-10T22:15:01+06:00",
+    "customer": {
+     "id": "C-701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 600,
+     "last_active_days": 1
+    },
+    "account_id": "A-701",
+    "amount": 15000,
+    "rail": "NPSB",
+    "device_id": "D-701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-702",
+     "bank": "BRAC",
+     "name": "Shop2",
+     "first_seen": null
+    },
+    "memo": "after 6-seq blackout"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 75000,
+    "facts": {
+     "f.mins_since_sim_swap": null,
+     "f.out_count_30m": 1
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.mins_since_sim_swap=null, f.out_count_30m=1."
+   }
+  },
+  {
+   "wave": "stale",
+   "event": {
+    "session_id": "S-H07-DROP",
+    "seq": 6,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:08:00+06:00",
+    "received_at": "2026-12-10T22:15:10+06:00",
+    "customer": {
+     "id": "C-701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 600,
+     "last_active_days": 1
+    },
+    "account_id": "A-701",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-703",
+     "bank": "BRAC",
+     "name": "Late6",
+     "first_seen": null
+    },
+    "memo": "stale 6"
+   },
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "wave": "stale",
+   "event": {
+    "session_id": "S-H07-DROP",
+    "seq": 10,
+    "type": "SIM_SWAP",
+    "ts": "2026-12-10T22:12:00+06:00",
+    "received_at": "2026-12-10T22:15:11+06:00",
+    "customer": {
+     "id": "C-701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 600,
+     "last_active_days": 1
+    }
+   },
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H07-DROP",
+    "seq": 12,
+    "type": "SESSION_END",
+    "ts": "2026-12-10T22:20:00+06:00",
+    "received_at": "2026-12-10T22:20:00+06:00"
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

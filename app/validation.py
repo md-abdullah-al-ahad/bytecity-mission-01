@@ -213,8 +213,10 @@ def _validate_ruleset_shape(rules: Any) -> None:
 
 def _validate_session_start_config(event: dict[str, Any]) -> None:
     cfg = _require_dict(event, "config")
-    parse_dhaka_ts(_require(cfg, "night_start"))
-    parse_dhaka_ts(_require(cfg, "night_end"))
+    ns_epoch = parse_dhaka_ts(_require(cfg, "night_start"))
+    ne_epoch = parse_dhaka_ts(_require(cfg, "night_end"))
+    if ne_epoch < ns_epoch:
+        raise ValidationError(400, "INVALID_FIELD")
     _require_int(cfg, "hold_capacity_per_hour", min_value=0)
     _require_int(cfg, "gap_timeout_ms", min_value=0)
     accounts = _require(cfg, "accounts")
@@ -240,7 +242,9 @@ def validate_event(event: dict[str, Any]) -> int:
         raise ValidationError(400, "UNKNOWN_TYPE")
 
     ts_epoch = parse_dhaka_ts(_require(event, "ts"))
-    parse_dhaka_ts(_require(event, "received_at"))
+    received_epoch = parse_dhaka_ts(_require(event, "received_at"))
+    if received_epoch < ts_epoch:
+        raise ValidationError(400, "INVALID_FIELD")
 
     if event_type == "SESSION_START":
         _validate_session_start_config(event)

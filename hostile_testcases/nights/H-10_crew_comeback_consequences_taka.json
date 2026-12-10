@@ -1,0 +1,590 @@
+{
+ "night": "H-10",
+ "path": "main",
+ "waves": [],
+ "saved_reference": 190000.0,
+ "saved_if_answered": 190000.0,
+ "night_taka": 1.0,
+ "deliveries": [
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H10-CREW",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "received_at": "2026-12-10T22:00:00+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-1001",
+       "customer_id": "C-1001",
+       "balance": 80000
+      },
+      {
+       "account_id": "A-1002",
+       "customer_id": "C-1002",
+       "balance": 80000
+      },
+      {
+       "account_id": "A-1003",
+       "customer_id": "C-1003",
+       "balance": 200000
+      },
+      {
+       "account_id": "A-1004",
+       "customer_id": "C-1004",
+       "balance": 150000
+      },
+      {
+       "account_id": "A-1005",
+       "customer_id": "C-1005",
+       "balance": 120000
+      }
+     ],
+     "rules": {
+      "version": "R-H10",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "R-MULE",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the number of different source accounts among transfers to the same payee account in the 15 minutes before this event, counting this event as well if it qualifies, is at least 3, decline it as mule activity, and don't check any further rules."
+       },
+       {
+        "id": "R-CARD",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the number of earlier card payments of at most 100 Taka on the same card in the 10 minutes before this event is at least 2, and the card was used online, and the amount is at least 25000 Taka, decline it as card testing, freeze the account, and don't check any further rules."
+       },
+       {
+        "id": "R-DORM",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the number of days since the customer was last active before tonight is at least 180, and whether the event was made in the customer's home city or district is equal to false, and the amount as a percentage of the customer's monthly average outgoing amount is at least 400, decline it as a dormant reactivation, freeze the account, and don't check any further rules."
+       },
+       {
+        "id": "R-SCAM",
+        "priority": 40,
+        "enabled": true,
+        "text": "If the customer belongs to elderly customers, and the full minutes since this customer last added this payee as a beneficiary is no more than 10, and the customer's memo on this event contains any of these, ignoring case: \"otp\", \"lottery\", \"পুরস্কার\", hold it for the analysts as a social engineering scam, and keep checking the rest."
+       }
+      ]
+     }
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H10-CREW",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "received_at": "2026-12-10T22:02:00+06:00",
+    "customer": {
+     "id": "C-1003",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 500,
+     "last_active_days": 1
+    },
+    "account_id": "A-1003",
+    "amount": 120000,
+    "rail": "RTGS",
+    "device_id": "D-1003",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-CONV-HALL",
+     "bank": "Pubali Bank",
+     "name": "Wedding Hall",
+     "first_seen": "2026-11-15"
+    },
+    "memo": "wedding catering final payment"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 80000,
+    "facts": {
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.senders_15m": 1,
+     "f.small_card_10m": null,
+     "txn.amount_pct_of_monthly_avg": 342,
+     "txn.geo_is_home": true
+    },
+    "explanation": "APPROVE by default (NONE); facts: counterparty.mins_since_beneficiary_add=null, f.senders_15m=1, f.small_card_10m=null, txn.amount_pct_of_monthly_avg=342, txn.geo_is_home=true."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H10-CREW",
+    "seq": 3,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:03:00+06:00",
+    "received_at": "2026-12-10T22:03:00+06:00",
+    "customer": {
+     "id": "C-1001",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 15000,
+     "home_geo": "Dhaka",
+     "account_age_days": 120,
+     "last_active_days": 1
+    },
+    "account_id": "A-1001",
+    "amount": 12000,
+    "rail": "NPSB",
+    "device_id": "D-SHARED-CREW",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-MULE-HUB",
+     "bank": "City Bank",
+     "name": "Drop1",
+     "first_seen": null
+    },
+    "memo": "part 1"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 68000,
+    "facts": {
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.senders_15m": 1,
+     "f.small_card_10m": null,
+     "txn.amount_pct_of_monthly_avg": 80,
+     "txn.geo_is_home": true
+    },
+    "explanation": "APPROVE by default (NONE); facts: counterparty.mins_since_beneficiary_add=null, f.senders_15m=1, f.small_card_10m=null, txn.amount_pct_of_monthly_avg=80, txn.geo_is_home=true."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H10-CREW",
+    "seq": 4,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:04:00+06:00",
+    "received_at": "2026-12-10T22:04:00+06:00",
+    "customer": {
+     "id": "C-1002",
+     "segment": "GENERAL",
+     "age_band": "26-35",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 300,
+     "last_active_days": 2
+    },
+    "account_id": "A-1002",
+    "amount": 18000,
+    "rail": "NPSB",
+    "device_id": "D-SHARED-CREW",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-MULE-HUB",
+     "bank": "City Bank",
+     "name": "Drop1",
+     "first_seen": null
+    },
+    "memo": "part 2"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 62000,
+    "facts": {
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.senders_15m": 2,
+     "f.small_card_10m": null,
+     "txn.amount_pct_of_monthly_avg": 72,
+     "txn.geo_is_home": true
+    },
+    "explanation": "APPROVE by default (NONE); facts: counterparty.mins_since_beneficiary_add=null, f.senders_15m=2, f.small_card_10m=null, txn.amount_pct_of_monthly_avg=72, txn.geo_is_home=true."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H10-CREW",
+    "seq": 5,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:05:00+06:00",
+    "received_at": "2026-12-10T22:05:00+06:00",
+    "customer": {
+     "id": "C-1003",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 500,
+     "last_active_days": 1
+    },
+    "account_id": "A-1003",
+    "amount": 45000,
+    "rail": "NPSB",
+    "device_id": "D-SHARED-CREW",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-MULE-HUB",
+     "bank": "City Bank",
+     "name": "Drop1",
+     "first_seen": null
+    },
+    "memo": "part 3 blocked"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "R-MULE"
+    ],
+    "actions": [],
+    "balance_after": 80000,
+    "facts": {
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.senders_15m": 3,
+     "f.small_card_10m": null,
+     "txn.amount_pct_of_monthly_avg": 128,
+     "txn.geo_is_home": true
+    },
+    "explanation": "DECLINE by R-MULE (MULE_ACTIVITY); facts: counterparty.mins_since_beneficiary_add=null, f.senders_15m=3, f.small_card_10m=null, txn.amount_pct_of_monthly_avg=128, txn.geo_is_home=true."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H10-CREW",
+    "seq": 6,
+    "type": "CARD_TXN",
+    "ts": "2026-12-10T22:06:00+06:00",
+    "received_at": "2026-12-10T22:06:00+06:00",
+    "customer": {
+     "id": "C-1002",
+     "segment": "GENERAL",
+     "age_band": "26-35",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 300,
+     "last_active_days": 2
+    },
+    "account_id": "A-1002",
+    "amount": 50,
+    "card_id": "CARD-1002",
+    "merchant": {
+     "id": "M-TEST1",
+     "category": "DIGITAL",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 61950,
+    "facts": {
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.senders_15m": null,
+     "f.small_card_10m": 0,
+     "txn.amount_pct_of_monthly_avg": 0,
+     "txn.geo_is_home": null
+    },
+    "explanation": "APPROVE by default (NONE); facts: counterparty.mins_since_beneficiary_add=null, f.senders_15m=null, f.small_card_10m=0, txn.amount_pct_of_monthly_avg=0, txn.geo_is_home=null."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H10-CREW",
+    "seq": 7,
+    "type": "CARD_TXN",
+    "ts": "2026-12-10T22:07:00+06:00",
+    "received_at": "2026-12-10T22:07:00+06:00",
+    "customer": {
+     "id": "C-1002",
+     "segment": "GENERAL",
+     "age_band": "26-35",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 300,
+     "last_active_days": 2
+    },
+    "account_id": "A-1002",
+    "amount": 100,
+    "card_id": "CARD-1002",
+    "merchant": {
+     "id": "M-TEST2",
+     "category": "DIGITAL",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 61850,
+    "facts": {
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.senders_15m": null,
+     "f.small_card_10m": 1,
+     "txn.amount_pct_of_monthly_avg": 0,
+     "txn.geo_is_home": null
+    },
+    "explanation": "APPROVE by default (NONE); facts: counterparty.mins_since_beneficiary_add=null, f.senders_15m=null, f.small_card_10m=1, txn.amount_pct_of_monthly_avg=0, txn.geo_is_home=null."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H10-CREW",
+    "seq": 8,
+    "type": "CARD_TXN",
+    "ts": "2026-12-10T22:08:00+06:00",
+    "received_at": "2026-12-10T22:08:00+06:00",
+    "customer": {
+     "id": "C-1002",
+     "segment": "GENERAL",
+     "age_band": "26-35",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 300,
+     "last_active_days": 2
+    },
+    "account_id": "A-1002",
+    "amount": 35000,
+    "card_id": "CARD-1002",
+    "merchant": {
+     "id": "M-LUX",
+     "category": "JEWELRY",
+     "country": "AE"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "R-CARD"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-1002"
+     }
+    ],
+    "balance_after": 61850,
+    "facts": {
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.senders_15m": null,
+     "f.small_card_10m": 2,
+     "txn.amount_pct_of_monthly_avg": 140,
+     "txn.geo_is_home": null
+    },
+    "explanation": "DECLINE by R-CARD (CARD_TESTING); facts: counterparty.mins_since_beneficiary_add=null, f.senders_15m=null, f.small_card_10m=2, txn.amount_pct_of_monthly_avg=140, txn.geo_is_home=null."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H10-CREW",
+    "seq": 9,
+    "type": "BENEFICIARY_ADD",
+    "ts": "2026-12-10T22:09:00+06:00",
+    "received_at": "2026-12-10T22:09:00+06:00",
+    "customer": {
+     "id": "C-1004",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 20000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2500,
+     "last_active_days": 4
+    },
+    "beneficiary": {
+     "account_id": "X-SCAM-99",
+     "bank": "BRAC",
+     "name": "Prize Desk"
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H10-CREW",
+    "seq": 10,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:14:00+06:00",
+    "received_at": "2026-12-10T22:14:00+06:00",
+    "customer": {
+     "id": "C-1004",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 20000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2500,
+     "last_active_days": 4
+    },
+    "account_id": "A-1004",
+    "amount": 60000,
+    "rail": "NPSB",
+    "device_id": "D-1004",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-SCAM-99",
+     "bank": "BRAC",
+     "name": "Prize Desk",
+     "first_seen": null
+    },
+    "memo": "পুরস্কার processing charge"
+   },
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "R-SCAM"
+    ],
+    "actions": [],
+    "balance_after": 90000,
+    "facts": {
+     "counterparty.mins_since_beneficiary_add": 5,
+     "f.senders_15m": 1,
+     "f.small_card_10m": null,
+     "txn.amount_pct_of_monthly_avg": 300,
+     "txn.geo_is_home": true
+    },
+    "explanation": "HOLD by R-SCAM (SOCIAL_ENGINEERING_SCAM); facts: counterparty.mins_since_beneficiary_add=5, f.senders_15m=1, f.small_card_10m=null, txn.amount_pct_of_monthly_avg=300, txn.geo_is_home=true."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H10-CREW",
+    "seq": 11,
+    "type": "MFS_CASHOUT",
+    "ts": "2026-12-10T22:16:00+06:00",
+    "received_at": "2026-12-10T22:16:00+06:00",
+    "customer": {
+     "id": "C-1005",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 10000,
+     "home_geo": "Sylhet",
+     "account_age_days": 3000,
+     "last_active_days": 240
+    },
+    "account_id": "A-1005",
+    "amount": 50000,
+    "agent_id": "AG-DHK-9",
+    "geo": "Dhaka",
+    "memo": "cashout drain"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "DORMANT_REACTIVATION"
+    ],
+    "matched_rules": [
+     "R-DORM"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-1005"
+     }
+    ],
+    "balance_after": 120000,
+    "facts": {
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.senders_15m": null,
+     "f.small_card_10m": null,
+     "txn.amount_pct_of_monthly_avg": 500,
+     "txn.geo_is_home": false
+    },
+    "explanation": "DECLINE by R-DORM (DORMANT_REACTIVATION); facts: counterparty.mins_since_beneficiary_add=null, f.senders_15m=null, f.small_card_10m=null, txn.amount_pct_of_monthly_avg=500, txn.geo_is_home=false."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H10-CREW",
+    "seq": 12,
+    "type": "SESSION_END",
+    "ts": "2026-12-10T22:20:00+06:00",
+    "received_at": "2026-12-10T22:20:00+06:00"
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

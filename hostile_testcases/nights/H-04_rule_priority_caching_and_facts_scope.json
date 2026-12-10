@@ -1,0 +1,338 @@
+{
+ "night": "H-04",
+ "path": "main",
+ "waves": [],
+ "saved_reference": null,
+ "saved_if_answered": null,
+ "night_taka": null,
+ "deliveries": [
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H04-RULE",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "received_at": "2026-12-10T22:00:00+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 10,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-401",
+       "customer_id": "C-401",
+       "balance": 150000
+      }
+     ],
+     "rules": {
+      "version": "R-H04-1",
+      "default": {
+       "decision": "HOLD",
+       "reason": "DORMANT_REACTIVATION"
+      },
+      "rules": [
+       {
+        "id": "R-DISABLED",
+        "priority": -50,
+        "enabled": false,
+        "text": "If the number of earlier bill payments of the same account in the 20 minutes before this event is at least 0, decline it as mule activity, freeze the account, and don't check any further rules."
+       },
+       {
+        "id": "R-WHITE",
+        "priority": -10,
+        "enabled": true,
+        "text": "If the customer's memo on this event is equal to \"payroll-verified\", approve it with no fraud reason, and don't check any further rules."
+       },
+       {
+        "id": "R-2_",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is at least 25000 Taka, and the number of earlier failed logins of the same customer in the 30 minutes before this event is at least 0, decline it as card testing, freeze the account, and don't check any further rules."
+       },
+       {
+        "id": "R-2",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is at least 20000 Taka, and the number of earlier MFS cash-outs of the same account in the 10 minutes before this event is at least 0, hold it for the analysts as a social engineering scam, and keep checking the rest."
+       },
+       {
+        "id": "R-2A",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is at least 25000 Taka, decline it as mule activity, and don't check any further rules."
+       },
+       {
+        "id": "R-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is at least 20000 Taka, hold it for the analysts as an account takeover, and keep checking the rest."
+       }
+      ]
+     }
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H04-RULE",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "received_at": "2026-12-10T22:02:00+06:00",
+    "customer": {
+     "id": "C-401",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 500,
+     "last_active_days": 1
+    },
+    "account_id": "A-401",
+    "amount": 1000,
+    "rail": "NPSB",
+    "device_id": "D-401",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-401",
+     "bank": "City Bank",
+     "name": "Cafe",
+     "first_seen": null
+    },
+    "memo": "snack"
+   },
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "DORMANT_REACTIVATION"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 149000,
+    "facts": {
+     "f.cashouts_10m": 0,
+     "f.failed_logins_30m": 0
+    },
+    "explanation": "HOLD by default (DORMANT_REACTIVATION); facts: f.cashouts_10m=0, f.failed_logins_30m=0."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H04-RULE",
+    "seq": 3,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:03:00+06:00",
+    "received_at": "2026-12-10T22:03:00+06:00",
+    "customer": {
+     "id": "C-401",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 500,
+     "last_active_days": 1
+    },
+    "account_id": "A-401",
+    "amount": 30000,
+    "rail": "BEFTN",
+    "device_id": "D-401",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-402",
+     "bank": "Pubali Bank",
+     "name": "Vendor",
+     "first_seen": "2026-01-10"
+    },
+    "memo": "payroll-verified"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "R-WHITE"
+    ],
+    "actions": [],
+    "balance_after": 119000,
+    "facts": {
+     "f.cashouts_10m": 0,
+     "f.failed_logins_30m": 0
+    },
+    "explanation": "APPROVE by R-WHITE (NONE); facts: f.cashouts_10m=0, f.failed_logins_30m=0."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H04-RULE",
+    "seq": 4,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:04:00+06:00",
+    "received_at": "2026-12-10T22:04:00+06:00",
+    "customer": {
+     "id": "C-401",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 500,
+     "last_active_days": 1
+    },
+    "account_id": "A-401",
+    "amount": 26000,
+    "rail": "NPSB",
+    "device_id": "D-401",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-403",
+     "bank": "BRAC Bank",
+     "name": "Hub",
+     "first_seen": null
+    },
+    "memo": "normal"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER",
+     "SOCIAL_ENGINEERING_SCAM",
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "R-10",
+     "R-2",
+     "R-2A"
+    ],
+    "actions": [],
+    "balance_after": 119000,
+    "facts": {
+     "f.cashouts_10m": 0,
+     "f.failed_logins_30m": 0
+    },
+    "explanation": "DECLINE by R-10,R-2,R-2A (ACCOUNT_TAKEOVER,SOCIAL_ENGINEERING_SCAM,MULE_ACTIVITY); facts: f.cashouts_10m=0, f.failed_logins_30m=0."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H04-RULE",
+    "seq": 5,
+    "type": "RULES_UPDATE",
+    "ts": "2026-12-10T22:05:00+06:00",
+    "received_at": "2026-12-10T22:05:00+06:00",
+    "rules": {
+     "version": "R-H04-1",
+     "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "R-10",
+       "priority": 10,
+       "enabled": true,
+       "text": "If the amount is at least 5000 Taka, and the account's available balance just before this event is at least 1000 Taka, decline it as a dormant reactivation, freeze the account, and don't check any further rules."
+      }
+     ]
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H04-RULE",
+    "seq": 6,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:06:00+06:00",
+    "received_at": "2026-12-10T22:06:00+06:00",
+    "customer": {
+     "id": "C-401",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 500,
+     "last_active_days": 1
+    },
+    "account_id": "A-401",
+    "amount": 6000,
+    "rail": "NPSB",
+    "device_id": "D-401",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-404",
+     "bank": "EBL",
+     "name": "Test",
+     "first_seen": null
+    },
+    "memo": "post-update"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "DORMANT_REACTIVATION"
+    ],
+    "matched_rules": [
+     "R-10"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-401"
+     }
+    ],
+    "balance_after": 119000,
+    "facts": {
+     "account.balance": 119000
+    },
+    "explanation": "DECLINE by R-10 (DORMANT_REACTIVATION); facts: account.balance=119000."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H04-RULE",
+    "seq": 7,
+    "type": "SESSION_END",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00"
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

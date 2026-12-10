@@ -1,0 +1,1494 @@
+{
+ "night": "H-09",
+ "path": "main",
+ "waves": [
+  {
+   "kind": "burst",
+   "order": [
+    15,
+    3,
+    22,
+    8,
+    30,
+    2,
+    19,
+    11,
+    27,
+    5,
+    14,
+    20,
+    7,
+    25,
+    4,
+    12,
+    29,
+    6,
+    17,
+    10,
+    24,
+    9,
+    31,
+    16,
+    21,
+    13,
+    28,
+    18,
+    23,
+    26
+   ]
+  }
+ ],
+ "saved_reference": null,
+ "saved_if_answered": null,
+ "night_taka": null,
+ "deliveries": [
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "received_at": "2026-12-10T22:00:00+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 2,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-901",
+       "customer_id": "C-901",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "R-H09",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "R-VEL",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the number of earlier outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 60 minutes before this event is at least 28, and the sum of amounts of earlier outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 60 minutes before this event, not counting this event, is at least 280000 Taka, hold it for the analysts as an account takeover, and don't check any further rules."
+       },
+       {
+        "id": "R-HLD",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the customer's memo on this event is equal to \"hold-me\", hold it for the analysts as mule activity, and keep checking the rest."
+       }
+      ]
+     }
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 15,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:15+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-915",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-15"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 3,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:03+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-903",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-3"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 80000,
+    "facts": {
+     "f.out_cnt_60m": 1,
+     "f.out_sum_60m": 10000
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_cnt_60m=1, f.out_sum_60m=10000."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 22,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:22+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-922",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-22"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 10000,
+    "facts": {
+     "f.out_cnt_60m": 19,
+     "f.out_sum_60m": 190000
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_cnt_60m=19, f.out_sum_60m=190000."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 8,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:08+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-908",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-8"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 30000,
+    "facts": {
+     "f.out_cnt_60m": 6,
+     "f.out_sum_60m": 60000
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_cnt_60m=6, f.out_sum_60m=60000."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 30,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:30+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-930",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-30"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:02+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-902",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-2"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 90000,
+    "facts": {
+     "f.out_cnt_60m": 0,
+     "f.out_sum_60m": 0
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_cnt_60m=0, f.out_sum_60m=0."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 19,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:19+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-919",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-19"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 11,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:11+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-911",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-11"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "f.out_cnt_60m": 9,
+     "f.out_sum_60m": 90000
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_cnt_60m=9, f.out_sum_60m=90000."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 27,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:27+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-927",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-27"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 5,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:05+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-905",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "hold-me"
+   },
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "R-HLD"
+    ],
+    "actions": [],
+    "balance_after": 60000,
+    "facts": {
+     "f.out_cnt_60m": 3,
+     "f.out_sum_60m": 30000
+    },
+    "explanation": "HOLD by R-HLD (MULE_ACTIVITY); facts: f.out_cnt_60m=3, f.out_sum_60m=30000."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 14,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:14+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-914",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-14"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 20,
+    "type": "SALARY_CREDIT",
+    "ts": "2026-12-10T22:00:20+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 30000,
+    "source": "BurstTopUp"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 30000,
+    "explanation": "APPROVE incoming SALARY_CREDIT credit of 30000 Taka."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 7,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:07+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-907",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-7"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 40000,
+    "facts": {
+     "f.out_cnt_60m": 5,
+     "f.out_sum_60m": 50000
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_cnt_60m=5, f.out_sum_60m=50000."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 25,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:25+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-925",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-25"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 4,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:04+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-904",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "hold-me"
+   },
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "R-HLD"
+    ],
+    "actions": [],
+    "balance_after": 70000,
+    "facts": {
+     "f.out_cnt_60m": 2,
+     "f.out_sum_60m": 20000
+    },
+    "explanation": "HOLD by R-HLD (MULE_ACTIVITY); facts: f.out_cnt_60m=2, f.out_sum_60m=20000."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 12,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:12+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-912",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-12"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 29,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:29+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-929",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-29"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 6,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:06+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-906",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "hold-me"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HLD"
+    ],
+    "actions": [],
+    "balance_after": 50000,
+    "facts": {
+     "f.out_cnt_60m": 4,
+     "f.out_sum_60m": 40000
+    },
+    "explanation": "APPROVE by R-HLD (HOLD_CAPACITY_EXCEEDED); facts: f.out_cnt_60m=4, f.out_sum_60m=40000."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 17,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:17+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-917",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-17"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 10,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:10+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-910",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-10"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 10000,
+    "facts": {
+     "f.out_cnt_60m": 8,
+     "f.out_sum_60m": 80000
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_cnt_60m=8, f.out_sum_60m=80000."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 24,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:24+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-924",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-24"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 9,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:09+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-909",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-9"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 20000,
+    "facts": {
+     "f.out_cnt_60m": 7,
+     "f.out_sum_60m": 70000
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_cnt_60m=7, f.out_sum_60m=70000."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 31,
+    "type": "SALARY_CREDIT",
+    "ts": "2026-12-10T22:00:31+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 20000,
+    "source": "BurstTopUp"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 20000,
+    "explanation": "APPROVE incoming SALARY_CREDIT credit of 20000 Taka."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 16,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:16+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-916",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-16"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 21,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:21+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-921",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-21"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 20000,
+    "facts": {
+     "f.out_cnt_60m": 18,
+     "f.out_sum_60m": 180000
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_cnt_60m=18, f.out_sum_60m=180000."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 13,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:13+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-913",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-13"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 28,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:28+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-928",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-28"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 18,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:18+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-918",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-18"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 23,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:23+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-923",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-23"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "f.out_cnt_60m": 20,
+     "f.out_sum_60m": 200000
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_cnt_60m=20, f.out_sum_60m=200000."
+   }
+  },
+  {
+   "wave": "burst",
+   "block": 0,
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 26,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:26+06:00",
+    "received_at": "2026-12-10T22:00:40+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-926",
+     "bank": "EBL",
+     "name": "Vendor",
+     "first_seen": null
+    },
+    "memo": "rush-26"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE due to insufficient funds (0 < 10000)."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 32,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T23:00:05+06:00",
+    "received_at": "2026-12-10T23:00:05+06:00",
+    "customer": {
+     "id": "C-901",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1500,
+     "last_active_days": 1
+    },
+    "account_id": "A-901",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-999",
+     "bank": "EBL",
+     "name": "Audit",
+     "first_seen": null
+    },
+    "memo": "post-burst audit"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 15000,
+    "facts": {
+     "f.out_cnt_60m": 25,
+     "f.out_sum_60m": 250000
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_cnt_60m=25, f.out_sum_60m=250000."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H09-RUSH",
+    "seq": 33,
+    "type": "SESSION_END",
+    "ts": "2026-12-10T23:05:00+06:00",
+    "received_at": "2026-12-10T23:05:00+06:00"
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

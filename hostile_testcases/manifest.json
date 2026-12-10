@@ -1,0 +1,127 @@
+{
+  "suite": "Night Watch Hostile Black-Box Adversarial Test Suite",
+  "total_nights": 12,
+  "total_deliveries": 150,
+  "raw_http_malformed_cases": [
+    {
+      "name": "truncated_json",
+      "raw_body": "{\"session_id\": \"S-BAD\", \"seq\": 1",
+      "expected_status": 400,
+      "expected_error": "MALFORMED_JSON"
+    },
+    {
+      "name": "empty_body",
+      "raw_body": "",
+      "expected_status": 400,
+      "expected_error": "MALFORMED_JSON"
+    },
+    {
+      "name": "json_array_not_object",
+      "raw_body": "[{\"session_id\": \"S-BAD\"}]",
+      "expected_status": 400,
+      "expected_error": "MALFORMED_JSON"
+    },
+    {
+      "name": "json_string_primitive",
+      "raw_body": "\"just a string\"",
+      "expected_status": 400,
+      "expected_error": "MALFORMED_JSON"
+    },
+    {
+      "name": "json_number_primitive",
+      "raw_body": "42",
+      "expected_status": 400,
+      "expected_error": "MALFORMED_JSON"
+    },
+    {
+      "name": "json_null_primitive",
+      "raw_body": "null",
+      "expected_status": 400,
+      "expected_error": "MALFORMED_JSON"
+    },
+    {
+      "name": "json_bool_primitive",
+      "raw_body": "true",
+      "expected_status": 400,
+      "expected_error": "MALFORMED_JSON"
+    }
+  ],
+  "parallel_isolation_pair": [
+    "nights/H-11_session_isolation_alpha.json",
+    "nights/H-12_session_isolation_beta.json"
+  ],
+  "nights": [
+    {
+      "night": "H-01",
+      "file": "nights/H-01_validation_minefield.json",
+      "deliveries": 21,
+      "description": "Tests all six 400 error categories with single-fault payloads (counterparty.first_seen key absent vs null, Python bool-is-int amount=true & success=1, amount=0/float, received_at<ts, fractional/UTC timestamps, non-leap-year 2026-02-29, INTERNAL counterparty UNKNOWN_ACCOUNT, failed SESSION_START recovery) and verifies that 14 consecutive 400 failures on seq=2 never consume seq=2 or pollute history, while extra unknown JSON fields and avg_monthly_out=0 are accepted."
+    },
+    {
+      "night": "H-02",
+      "file": "nights/H-02_rule_language_semantic_traps.json",
+      "deliveries": 9,
+      "description": "Attacks rule compiler and evaluator semantics: neq/not_in returning FALSE on null/missing memo vs TRUE on empty string \"\", strict boolean-vs-integer mismatch (counterparty.is_new eq 1 and neq 0 both FALSE), undefined 20-minute card window treated as missing fact (not dynamic SQL count) wrapped in not(...), Unicode NFD-to-NFC normalization on CAFE\\u0301 and decomposed Bangla vowel sign \\u09c7\\u09be, 5-level nested all/any/not with empty groups, and prompt-injection strings in memo and counterparty.name."
+    },
+    {
+      "night": "H-03",
+      "file": "nights/H-03_feature_boundaries_and_inclusive_pairs.json",
+      "deliveries": 12,
+      "description": "Snipes 18-mark Facts & Features traps: 60m59s delta where f.mins_since_fail==60 yet f.failed_logins_60m==0, exact 60m00s inclusive boundary, inclusive-vs-exclusive twins (f.payers_60m vs f.senders_to_cp_60m, f.out_sum_30m vs f.out_sum_30m_inc, f.card_max_30m vs f.card_max_120m, f.agents_90m), f.last_memo null overwrite not falling back to older transfer memo, null-vs-0/false on BILL_PAY and CARD_TXN for missing feature keys, floor(200*100/300)==66, avg_monthly_out==0, and Dhaka midnight (00:05+06:00 vs UTC 18:05) for txn.hour and first_seen_days."
+    },
+    {
+      "night": "H-04",
+      "file": "nights/H-04_rule_priority_caching_and_facts_scope.json",
+      "deliveries": 7,
+      "description": "Tests negative priorities, ASCII/Unicode codepoint tie-breaking ('R-10' < 'R-2' < 'R-2A' < 'R-2_'), multi-rule HOLD->DECLINE escalation with ordered reason_codes, non-APPROVE ruleset default, whitelist APPROVE rule early-stop while still computing all enabled rules' facts (and excluding disabled rules' facts), and rule-compilation cache poisoning where RULES_UPDATE reuses identical version and rule id with new text."
+    },
+    {
+      "night": "H-05",
+      "file": "nights/H-05_ledger_holds_verdicts_and_64bit.json",
+      "deliveries": 16,
+      "description": "Tests 64-bit amounts (>2^31-1), pipeline precedence (Step 1 REMITTANCE_IN into frozen account, Step 2 ACCOUNT_FROZEN beating Step 3 INSUFFICIENT_FUNDS, Step 3 INSUFFICIENT_FUNDS beating Step 4 FREEZE rule while still recording event in feature history), cross-account Dhaka clock-hour hold capacity (ts=22:59:55 vs received_at=23:00:04, non-replenishment after FRAUD verdict, reset at ts=23:00:10), INTERNAL hold capture crediting receiver on LEGIT, and FRAUD verdict on an APPROVED transfer setting confirmed_fraud without refunding money."
+    },
+    {
+      "night": "H-06",
+      "file": "nights/H-06_ooo_waves_and_state_dependencies.json",
+      "deliveries": 10,
+      "description": "Two full reverse-order out-of-order waves ([5,4,3,2] and [9,8,7,6]) where early-arriving transfers depend on late-arriving SALARY_CREDIT funds, SIM_SWAP, PASSWORD_RESET, DEVICE_CHANGE, RULES_UPDATE, and an earlier transfer's FREEZE action within the same wave."
+    },
+    {
+      "night": "H-07",
+      "file": "nights/H-07_dropped_events_multi_gap_and_stale_seq.json",
+      "deliveries": 9,
+      "description": "Tests gap_timeout_ms (1500ms) expiry on single dropped SIM_SWAP followed by late 409 STALE_SEQ arrivals (verifying stale events never enter feature history), plus a 6-event consecutive blackout (seq 5..10 dropped, seq 11 arrives) that kills implementations waiting 6 x 1500ms = 9.0s (> 8.0s HTTP timeout)."
+    },
+    {
+      "night": "H-08",
+      "file": "nights/H-08_idempotency_and_payload_mismatch.json",
+      "deliveries": 12,
+      "description": "Tests idempotency and 409 PAYLOAD_MISMATCH: replaying duplicate SESSION_START without state reset, replaying a TRANSFER after RULES_UPDATE, balance changes, and account FREEZE (must return exact historical response and historical facts/balance_after), concurrent duplicate + mutated seq arriving inside an OOO buffer before the gap closes, and 1-character trailing-space payload mismatch detection."
+    },
+    {
+      "night": "H-09",
+      "file": "nights/H-09_rush_hour_concurrency_30_burst.json",
+      "deliveries": 33,
+      "description": "30-request simultaneous shuffled burst (seq 2..31) hitting a single account with 28 debits, 2 mid-burst SALARY_CREDIT top-ups, and hourly hold-capacity exhaustion, followed by a post-burst audit verifying exact deterministic ledger serialization and all 28 outgoing events in f.out_cnt_60m and f.out_sum_60m."
+    },
+    {
+      "night": "H-10",
+      "file": "nights/H-10_crew_comeback_consequences_taka.json",
+      "deliveries": 12,
+      "description": "Multi-vector fraud crew simulation testing all five fraud families (MULE_ACTIVITY fan-in f.senders_15m, CARD_TESTING f.small_card_10m<=100 boundary + ONLINE sweep, SOCIAL_ENGINEERING_SCAM elderly beneficiary add + Bangla memo, DORMANT_REACTIVATION away-from-home MFS cash-out) alongside a 120,000-Taka legitimate RTGS wedding transfer that penalizes over-blocking by 1.5x."
+    },
+    {
+      "night": "H-11",
+      "file": "nights/H-11_session_isolation_alpha.json",
+      "deliveries": 5,
+      "description": "Session Isolation Twin ALPHA (run interleaved/concurrently with H-12 BETA): uses shared IDs (A-SHARED, C-SHARED, D-SHARED, X-SHARED, version R-1, rule R-SHARED-01), exhausts hold capacity, marks X-SHARED confirmed_fraud, and freezes A-SHARED."
+    },
+    {
+      "night": "H-12",
+      "file": "nights/H-12_session_isolation_beta.json",
+      "deliveries": 4,
+      "description": "Session Isolation Twin BETA (run interleaved/concurrently with H-11 ALPHA): uses identical account, customer, device, payee, ruleset version, and rule ID with different rule text and balance=200000; verifies zero cross-session bleed of freeze state, confirmed_fraud, hold capacity, history, or rule cache."
+    }
+  ]
+}

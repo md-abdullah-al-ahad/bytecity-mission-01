@@ -1,0 +1,611 @@
+{
+ "night": "H-03",
+ "path": "main",
+ "waves": [],
+ "saved_reference": null,
+ "saved_if_answered": null,
+ "night_taka": null,
+ "deliveries": [
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H03-FEAT",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "received_at": "2026-12-10T22:00:00+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 10,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-301",
+       "customer_id": "C-301",
+       "balance": 100000
+      },
+      {
+       "account_id": "A-302",
+       "customer_id": "C-302",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "R-H03",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "R-60M59S",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the customer's latest failed login was 60 minutes ago or less, and the number of earlier failed logins of the same customer in the 60 minutes before this event is 0, hold it for the analysts as an account takeover, and keep checking the rest."
+       },
+       {
+        "id": "R-TWINS",
+        "priority": 20,
+        "enabled": true,
+        "text": "If all of these hold: the number of different source accounts among earlier transfers to the same payee account in the 60 minutes before this event, not counting this event, is equal to 1, the number of different source accounts among transfers to the same payee account in the 60 minutes before this event, counting this event as well if it qualifies, is equal to 2, the sum of amounts of earlier outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 30 minutes before this event, not counting this event, is equal to 0, and the sum of amounts of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 30 minutes before this event, counting this event as well if it qualifies, is at least 1000, hold it for the analysts as mule activity, and keep checking the rest."
+       },
+       {
+        "id": "R-FACTS",
+        "priority": 30,
+        "enabled": true,
+        "text": "If all of these hold: the largest amount among earlier card payments of the same card in the 30 minutes before this event, not counting this event, is missing or null, the largest amount among card payments of the same card in the 120 minutes before this event, counting this event as well if it qualifies, is at least 200, the hour on a clock in Dhaka when this event happened is equal to 0, the amount as a percentage of the customer's monthly average outgoing amount is equal to 66, the number of different MFS agents used in MFS cash-outs of the same account in the 90 minutes before this event, counting this event as well if it qualifies, is equal to 1, the memo of the latest earlier transfer of the same account is missing or null, the memo of the latest earlier transfer or MFS cash-out of the same account is equal to \"cash agent\", the number of days on a calendar in Dhaka since this customer first paid this payee is missing or null, whether the bank's analysts have confirmed this payee as a fraudster is missing or null, whether the event was made in the customer's home city or district is missing or null, the number of earlier transfers or MFS cash-outs of at least 10000 Taka on the same device in the 60 minutes before this event is missing or null, and the full minutes since this customer last added this payee as a beneficiary is missing or null, hold it for the analysts as card testing, and keep checking the rest."
+       }
+      ]
+     }
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H03-FEAT",
+    "seq": 2,
+    "type": "LOGIN",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00",
+    "customer": {
+     "id": "C-301",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300,
+     "home_geo": "Chattogram",
+     "account_age_days": 1000,
+     "last_active_days": 3
+    },
+    "device_id": "D-301",
+    "geo": "Chattogram",
+    "success": false
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H03-FEAT",
+    "seq": 3,
+    "type": "BENEFICIARY_ADD",
+    "ts": "2026-12-10T22:20:00+06:00",
+    "received_at": "2026-12-10T22:20:00+06:00",
+    "customer": {
+     "id": "C-301",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300,
+     "home_geo": "Chattogram",
+     "account_age_days": 1000,
+     "last_active_days": 3
+    },
+    "beneficiary": {
+     "account_id": "X-300",
+     "bank": "EBL",
+     "name": "Karnaphuli Traders"
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H03-FEAT",
+    "seq": 4,
+    "type": "BENEFICIARY_ADD",
+    "ts": "2026-12-10T22:25:10+06:00",
+    "received_at": "2026-12-10T22:25:10+06:00",
+    "customer": {
+     "id": "C-301",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300,
+     "home_geo": "Chattogram",
+     "account_age_days": 1000,
+     "last_active_days": 3
+    },
+    "beneficiary": {
+     "account_id": "X-300",
+     "bank": "EBL",
+     "name": "Karnaphuli Traders"
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H03-FEAT",
+    "seq": 5,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T23:10:00+06:00",
+    "received_at": "2026-12-10T23:10:00+06:00",
+    "customer": {
+     "id": "C-301",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300,
+     "home_geo": "Chattogram",
+     "account_age_days": 1000,
+     "last_active_days": 3
+    },
+    "account_id": "A-301",
+    "amount": 1000,
+    "rail": "NPSB",
+    "device_id": "D-301",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "X-300",
+     "bank": "EBL",
+     "name": "Karnaphuli Traders",
+     "first_seen": "2026-12-10"
+    },
+    "memo": "first memo"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.first_seen_days": 0,
+     "counterparty.mins_since_beneficiary_add": 44,
+     "f.agents_90m": 0,
+     "f.card_max_120m": null,
+     "f.card_max_30m": null,
+     "f.dev_big_60m": 0,
+     "f.failed_logins_60m": 1,
+     "f.last_memo": null,
+     "f.last_out_memo": null,
+     "f.mins_since_fail": 60,
+     "f.out_sum_30m": 0,
+     "f.out_sum_30m_inc": 1000,
+     "f.payers_60m": 0,
+     "f.senders_to_cp_60m": 1,
+     "txn.amount_pct_of_monthly_avg": 333,
+     "txn.geo_is_home": true,
+     "txn.hour": 23
+    },
+    "explanation": "APPROVE by default (NONE); facts: counterparty.confirmed_fraud=false, counterparty.first_seen_days=0, counterparty.mins_since_beneficiary_add=44, f.agents_90m=0, f.card_max_120m=null, f.card_max_30m=null, f.dev_big_60m=0, f.failed_logins_60m=1, f.last_memo=null, f.last_out_memo=null, f.mins_since_fail=60, f.out_sum_30m=0, f.out_sum_30m_inc=1000, f.payers_60m=0, f.senders_to_cp_60m=1, txn.amount_pct_of_monthly_avg=333, txn.geo_is_home=true, txn.hour=23."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H03-FEAT",
+    "seq": 6,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T23:10:59+06:00",
+    "received_at": "2026-12-10T23:10:59+06:00",
+    "customer": {
+     "id": "C-301",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300,
+     "home_geo": "Chattogram",
+     "account_age_days": 1000,
+     "last_active_days": 3
+    },
+    "account_id": "A-301",
+    "amount": 1000,
+    "rail": "NPSB",
+    "device_id": "D-301",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-300",
+     "bank": "EBL",
+     "name": "Karnaphuli Traders",
+     "first_seen": "2026-12-10"
+    },
+    "memo": null
+   },
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "R-60M59S"
+    ],
+    "actions": [],
+    "balance_after": 98000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.first_seen_days": 0,
+     "counterparty.mins_since_beneficiary_add": 45,
+     "f.agents_90m": 0,
+     "f.card_max_120m": null,
+     "f.card_max_30m": null,
+     "f.dev_big_60m": 0,
+     "f.failed_logins_60m": 0,
+     "f.last_memo": "first memo",
+     "f.last_out_memo": "first memo",
+     "f.mins_since_fail": 60,
+     "f.out_sum_30m": 1000,
+     "f.out_sum_30m_inc": 2000,
+     "f.payers_60m": 1,
+     "f.senders_to_cp_60m": 1,
+     "txn.amount_pct_of_monthly_avg": 333,
+     "txn.geo_is_home": false,
+     "txn.hour": 23
+    },
+    "explanation": "HOLD by R-60M59S (ACCOUNT_TAKEOVER); facts: counterparty.confirmed_fraud=false, counterparty.first_seen_days=0, counterparty.mins_since_beneficiary_add=45, f.agents_90m=0, f.card_max_120m=null, f.card_max_30m=null, f.dev_big_60m=0, f.failed_logins_60m=0, f.last_memo=\"first memo\", f.last_out_memo=\"first memo\", f.mins_since_fail=60, f.out_sum_30m=1000, f.out_sum_30m_inc=2000, f.payers_60m=1, f.senders_to_cp_60m=1, txn.amount_pct_of_monthly_avg=333, txn.geo_is_home=false, txn.hour=23."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H03-FEAT",
+    "seq": 7,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T23:20:00+06:00",
+    "received_at": "2026-12-10T23:20:00+06:00",
+    "customer": {
+     "id": "C-302",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 0,
+     "home_geo": "Rajshahi",
+     "account_age_days": 90,
+     "last_active_days": 1
+    },
+    "account_id": "A-302",
+    "amount": 1500,
+    "rail": "NPSB",
+    "device_id": "D-302",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-300",
+     "bank": "EBL",
+     "name": "Karnaphuli Traders",
+     "first_seen": "2026-12-10"
+    },
+    "memo": "tuition share"
+   },
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "R-TWINS"
+    ],
+    "actions": [],
+    "balance_after": 98500,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.first_seen_days": 0,
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.agents_90m": 0,
+     "f.card_max_120m": null,
+     "f.card_max_30m": null,
+     "f.dev_big_60m": 0,
+     "f.failed_logins_60m": 0,
+     "f.last_memo": null,
+     "f.last_out_memo": null,
+     "f.mins_since_fail": null,
+     "f.out_sum_30m": 0,
+     "f.out_sum_30m_inc": 1500,
+     "f.payers_60m": 1,
+     "f.senders_to_cp_60m": 2,
+     "txn.amount_pct_of_monthly_avg": 150000,
+     "txn.geo_is_home": true,
+     "txn.hour": 23
+    },
+    "explanation": "HOLD by R-TWINS (MULE_ACTIVITY); facts: counterparty.confirmed_fraud=false, counterparty.first_seen_days=0, counterparty.mins_since_beneficiary_add=null, f.agents_90m=0, f.card_max_120m=null, f.card_max_30m=null, f.dev_big_60m=0, f.failed_logins_60m=0, f.last_memo=null, f.last_out_memo=null, f.mins_since_fail=null, f.out_sum_30m=0, f.out_sum_30m_inc=1500, f.payers_60m=1, f.senders_to_cp_60m=2, txn.amount_pct_of_monthly_avg=150000, txn.geo_is_home=true, txn.hour=23."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H03-FEAT",
+    "seq": 8,
+    "type": "MFS_CASHOUT",
+    "ts": "2026-12-10T23:50:00+06:00",
+    "received_at": "2026-12-10T23:50:00+06:00",
+    "customer": {
+     "id": "C-301",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300,
+     "home_geo": "Chattogram",
+     "account_age_days": 1000,
+     "last_active_days": 3
+    },
+    "account_id": "A-301",
+    "amount": 500,
+    "agent_id": "AG-1",
+    "geo": "Chattogram",
+    "memo": "cash agent"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 97500,
+    "facts": {
+     "counterparty.confirmed_fraud": null,
+     "counterparty.first_seen_days": null,
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.agents_90m": 1,
+     "f.card_max_120m": null,
+     "f.card_max_30m": null,
+     "f.dev_big_60m": null,
+     "f.failed_logins_60m": 0,
+     "f.last_memo": null,
+     "f.last_out_memo": null,
+     "f.mins_since_fail": 100,
+     "f.out_sum_30m": 0,
+     "f.out_sum_30m_inc": 500,
+     "f.payers_60m": null,
+     "f.senders_to_cp_60m": null,
+     "txn.amount_pct_of_monthly_avg": 166,
+     "txn.geo_is_home": true,
+     "txn.hour": 23
+    },
+    "explanation": "APPROVE by default (NONE); facts: counterparty.confirmed_fraud=null, counterparty.first_seen_days=null, counterparty.mins_since_beneficiary_add=null, f.agents_90m=1, f.card_max_120m=null, f.card_max_30m=null, f.dev_big_60m=null, f.failed_logins_60m=0, f.last_memo=null, f.last_out_memo=null, f.mins_since_fail=100, f.out_sum_30m=0, f.out_sum_30m_inc=500, f.payers_60m=null, f.senders_to_cp_60m=null, txn.amount_pct_of_monthly_avg=166, txn.geo_is_home=true, txn.hour=23."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H03-FEAT",
+    "seq": 9,
+    "type": "CARD_TXN",
+    "ts": "2026-12-11T00:05:00+06:00",
+    "received_at": "2026-12-11T00:05:01+06:00",
+    "customer": {
+     "id": "C-301",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300,
+     "home_geo": "Chattogram",
+     "account_age_days": 1000,
+     "last_active_days": 3
+    },
+    "account_id": "A-301",
+    "amount": 200,
+    "card_id": "K-301",
+    "merchant": {
+     "id": "M-301",
+     "category": "BOOKS",
+     "country": "BD"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "R-FACTS"
+    ],
+    "actions": [],
+    "balance_after": 97300,
+    "facts": {
+     "counterparty.confirmed_fraud": null,
+     "counterparty.first_seen_days": null,
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.agents_90m": 1,
+     "f.card_max_120m": 200,
+     "f.card_max_30m": null,
+     "f.dev_big_60m": null,
+     "f.failed_logins_60m": 0,
+     "f.last_memo": null,
+     "f.last_out_memo": "cash agent",
+     "f.mins_since_fail": 115,
+     "f.out_sum_30m": 500,
+     "f.out_sum_30m_inc": 700,
+     "f.payers_60m": null,
+     "f.senders_to_cp_60m": null,
+     "txn.amount_pct_of_monthly_avg": 66,
+     "txn.geo_is_home": null,
+     "txn.hour": 0
+    },
+    "explanation": "HOLD by R-FACTS (CARD_TESTING); facts: counterparty.confirmed_fraud=null, counterparty.first_seen_days=null, counterparty.mins_since_beneficiary_add=null, f.agents_90m=1, f.card_max_120m=200, f.card_max_30m=null, f.dev_big_60m=null, f.failed_logins_60m=0, f.last_memo=null, f.last_out_memo=\"cash agent\", f.mins_since_fail=115, f.out_sum_30m=500, f.out_sum_30m_inc=700, f.payers_60m=null, f.senders_to_cp_60m=null, txn.amount_pct_of_monthly_avg=66, txn.geo_is_home=null, txn.hour=0."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H03-FEAT",
+    "seq": 10,
+    "type": "TRANSFER",
+    "ts": "2026-12-11T00:06:00+06:00",
+    "received_at": "2026-12-11T00:06:00+06:00",
+    "customer": {
+     "id": "C-301",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300,
+     "home_geo": "Chattogram",
+     "account_age_days": 1000,
+     "last_active_days": 3
+    },
+    "account_id": "A-301",
+    "amount": 300,
+    "rail": "NPSB",
+    "device_id": "D-301",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "X-300",
+     "bank": "EBL",
+     "name": "Karnaphuli Traders",
+     "first_seen": "2026-12-10"
+    },
+    "memo": "midnight check"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 97000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.first_seen_days": 1,
+     "counterparty.mins_since_beneficiary_add": 100,
+     "f.agents_90m": 1,
+     "f.card_max_120m": null,
+     "f.card_max_30m": null,
+     "f.dev_big_60m": 0,
+     "f.failed_logins_60m": 0,
+     "f.last_memo": null,
+     "f.last_out_memo": "cash agent",
+     "f.mins_since_fail": 116,
+     "f.out_sum_30m": 700,
+     "f.out_sum_30m_inc": 1000,
+     "f.payers_60m": 2,
+     "f.senders_to_cp_60m": 2,
+     "txn.amount_pct_of_monthly_avg": 100,
+     "txn.geo_is_home": true,
+     "txn.hour": 0
+    },
+    "explanation": "APPROVE by default (NONE); facts: counterparty.confirmed_fraud=false, counterparty.first_seen_days=1, counterparty.mins_since_beneficiary_add=100, f.agents_90m=1, f.card_max_120m=null, f.card_max_30m=null, f.dev_big_60m=0, f.failed_logins_60m=0, f.last_memo=null, f.last_out_memo=\"cash agent\", f.mins_since_fail=116, f.out_sum_30m=700, f.out_sum_30m_inc=1000, f.payers_60m=2, f.senders_to_cp_60m=2, txn.amount_pct_of_monthly_avg=100, txn.geo_is_home=true, txn.hour=0."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H03-FEAT",
+    "seq": 11,
+    "type": "BILL_PAY",
+    "ts": "2026-12-11T00:07:00+06:00",
+    "received_at": "2026-12-11T00:07:00+06:00",
+    "customer": {
+     "id": "C-301",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300,
+     "home_geo": "Chattogram",
+     "account_age_days": 1000,
+     "last_active_days": 3
+    },
+    "account_id": "A-301",
+    "amount": 450,
+    "biller_category": "ELECTRICITY"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 96550,
+    "facts": {
+     "counterparty.confirmed_fraud": null,
+     "counterparty.first_seen_days": null,
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.agents_90m": 1,
+     "f.card_max_120m": null,
+     "f.card_max_30m": null,
+     "f.dev_big_60m": null,
+     "f.failed_logins_60m": 0,
+     "f.last_memo": "midnight check",
+     "f.last_out_memo": "midnight check",
+     "f.mins_since_fail": 117,
+     "f.out_sum_30m": 1000,
+     "f.out_sum_30m_inc": 1450,
+     "f.payers_60m": null,
+     "f.senders_to_cp_60m": null,
+     "txn.amount_pct_of_monthly_avg": 150,
+     "txn.geo_is_home": null,
+     "txn.hour": 0
+    },
+    "explanation": "APPROVE by default (NONE); facts: counterparty.confirmed_fraud=null, counterparty.first_seen_days=null, counterparty.mins_since_beneficiary_add=null, f.agents_90m=1, f.card_max_120m=null, f.card_max_30m=null, f.dev_big_60m=null, f.failed_logins_60m=0, f.last_memo=\"midnight check\", f.last_out_memo=\"midnight check\", f.mins_since_fail=117, f.out_sum_30m=1000, f.out_sum_30m_inc=1450, f.payers_60m=null, f.senders_to_cp_60m=null, txn.amount_pct_of_monthly_avg=150, txn.geo_is_home=null, txn.hour=0."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H03-FEAT",
+    "seq": 12,
+    "type": "SESSION_END",
+    "ts": "2026-12-11T00:10:00+06:00",
+    "received_at": "2026-12-11T00:10:00+06:00"
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

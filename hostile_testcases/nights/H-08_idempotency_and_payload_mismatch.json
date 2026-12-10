@@ -1,0 +1,511 @@
+{
+ "night": "H-08",
+ "path": "main",
+ "waves": [
+  {
+   "kind": "ooo",
+   "order": [
+    4,
+    4,
+    4,
+    3
+   ]
+  }
+ ],
+ "saved_reference": null,
+ "saved_if_answered": null,
+ "night_taka": null,
+ "deliveries": [
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H08-IDEM",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "received_at": "2026-12-10T22:00:00+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-801",
+       "customer_id": "C-801",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "R-H08-1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "R-IDEM-1",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is at least 60000 Taka, hold it for the analysts as an account takeover, and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H08-IDEM",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "received_at": "2026-12-10T22:02:00+06:00",
+    "customer": {
+     "id": "C-801",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-801",
+    "amount": 20000,
+    "rail": "NPSB",
+    "device_id": "D-801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-801",
+     "bank": "EBL",
+     "name": "Payee1",
+     "first_seen": null
+    },
+    "memo": "original transfer"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 80000,
+    "facts": {},
+    "explanation": "APPROVE by default (NONE); facts: ."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H08-IDEM",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "received_at": "2026-12-10T22:00:00+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-801",
+       "customer_id": "C-801",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "R-H08-1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "R-IDEM-1",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is at least 60000 Taka, hold it for the analysts as an account takeover, and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H08-IDEM",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "received_at": "2026-12-10T22:00:00+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 99,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-801",
+       "customer_id": "C-801",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "R-H08-1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "R-IDEM-1",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is at least 60000 Taka, hold it for the analysts as an account takeover, and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "status": 409,
+   "body": {
+    "error": "PAYLOAD_MISMATCH"
+   }
+  },
+  {
+   "wave": "ooo",
+   "block": 0,
+   "event": {
+    "session_id": "S-H08-IDEM",
+    "seq": 4,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:04:00+06:00",
+    "received_at": "2026-12-10T22:04:01+06:00",
+    "customer": {
+     "id": "C-801",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-801",
+    "amount": 3000,
+    "rail": "NPSB",
+    "device_id": "D-801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-802",
+     "bank": "EBL",
+     "name": "Payee2",
+     "first_seen": null
+    },
+    "memo": "buffered transfer"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 77000,
+    "facts": {
+     "f.out_count_20m": 1
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_count_20m=1."
+   }
+  },
+  {
+   "wave": "ooo",
+   "block": 0,
+   "event": {
+    "session_id": "S-H08-IDEM",
+    "seq": 4,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:04:00+06:00",
+    "received_at": "2026-12-10T22:04:01+06:00",
+    "customer": {
+     "id": "C-801",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-801",
+    "amount": 3000,
+    "rail": "NPSB",
+    "device_id": "D-801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-802",
+     "bank": "EBL",
+     "name": "Payee2",
+     "first_seen": null
+    },
+    "memo": "buffered transfer"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 77000,
+    "facts": {
+     "f.out_count_20m": 1
+    },
+    "explanation": "APPROVE by default (NONE); facts: f.out_count_20m=1."
+   }
+  },
+  {
+   "wave": "ooo",
+   "block": 0,
+   "event": {
+    "session_id": "S-H08-IDEM",
+    "seq": 4,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:04:00+06:00",
+    "received_at": "2026-12-10T22:04:01+06:00",
+    "customer": {
+     "id": "C-801",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-801",
+    "amount": 3001,
+    "rail": "NPSB",
+    "device_id": "D-801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-802",
+     "bank": "EBL",
+     "name": "Payee2",
+     "first_seen": null
+    },
+    "memo": "buffered transfer"
+   },
+   "status": 409,
+   "body": {
+    "error": "PAYLOAD_MISMATCH"
+   }
+  },
+  {
+   "wave": "ooo",
+   "block": 0,
+   "event": {
+    "session_id": "S-H08-IDEM",
+    "seq": 3,
+    "type": "RULES_UPDATE",
+    "ts": "2026-12-10T22:03:00+06:00",
+    "received_at": "2026-12-10T22:03:00+06:00",
+    "rules": {
+     "version": "R-H08-2",
+     "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "R-IDEM-2",
+       "priority": 10,
+       "enabled": true,
+       "text": "If the amount is at least 5000 Taka, and the number of earlier outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 20 minutes before this event is at least 1, decline it as an account takeover, freeze the account, and don't check any further rules."
+      }
+     ]
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H08-IDEM",
+    "seq": 5,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:05:00+06:00",
+    "received_at": "2026-12-10T22:05:00+06:00",
+    "customer": {
+     "id": "C-801",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-801",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-803",
+     "bank": "EBL",
+     "name": "Payee3",
+     "first_seen": null
+    },
+    "memo": "freezes account"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "R-IDEM-2"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-801"
+     }
+    ],
+    "balance_after": 77000,
+    "facts": {
+     "f.out_count_20m": 2
+    },
+    "explanation": "DECLINE by R-IDEM-2 (ACCOUNT_TAKEOVER); facts: f.out_count_20m=2."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H08-IDEM",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "received_at": "2026-12-10T22:02:00+06:00",
+    "customer": {
+     "id": "C-801",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-801",
+    "amount": 20000,
+    "rail": "NPSB",
+    "device_id": "D-801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-801",
+     "bank": "EBL",
+     "name": "Payee1",
+     "first_seen": null
+    },
+    "memo": "original transfer"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 80000,
+    "facts": {},
+    "explanation": "APPROVE by default (NONE); facts: ."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H08-IDEM",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "received_at": "2026-12-10T22:02:00+06:00",
+    "customer": {
+     "id": "C-801",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-801",
+    "amount": 20000,
+    "rail": "NPSB",
+    "device_id": "D-801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-801",
+     "bank": "EBL",
+     "name": "Payee1",
+     "first_seen": null
+    },
+    "memo": "original transfer "
+   },
+   "status": 409,
+   "body": {
+    "error": "PAYLOAD_MISMATCH"
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H08-IDEM",
+    "seq": 6,
+    "type": "SESSION_END",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "received_at": "2026-12-10T22:10:00+06:00"
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

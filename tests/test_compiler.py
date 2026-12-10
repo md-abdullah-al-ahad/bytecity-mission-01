@@ -1,6 +1,6 @@
 import pytest
 
-from app.compiler import compile_ruleset, parse_rule_deterministic
+from app.compiler import compile_ruleset, parse_rule_deterministic, validate_ast_condition
 
 
 def test_deterministic_compiler_compiles_night0_r1_and_r2_verbatim() -> None:
@@ -164,3 +164,133 @@ async def test_compile_ruleset_sorts_by_priority_then_id_and_skips_disabled() ->
     assert rs is not None
     assert [r.id for r in rs.rules] == ["R-OFF", "R-A", "R-B"]
     assert [r.id for r in rs.enabled_rules] == ["R-A", "R-B"]
+
+
+def test_compound_empty_condition_groups_do_not_short_circuit_parent() -> None:
+    r_nfc = parse_rule_deterministic(
+        "R-NFC",
+        10,
+        True,
+        'If the customer\'s memo on this event contains any of these, ignoring case: "caf\u00e9", "\u09b2\u09cb\u09a3", and all of an empty list of conditions are met, which is always true, decline it as a social engineering scam, and don\'t check any further rules.',
+    )
+    assert r_nfc is not None
+    assert r_nfc.when == {
+        "all": [
+            {"fact": "event.memo", "op": "contains_any", "value": ["caf\u00e9", "\u09b2\u09cb\u09a3"]},
+            {"all": []},
+        ]
+    }
+
+    r_deep = parse_rule_deterministic(
+        "R-DEEP",
+        15,
+        True,
+        "If all of these hold: the customer belongs to elderly customers, the transfer is sent by RTGS, and it is not the case that either any one of an empty list of conditions is met, which is never true, or it is not the case that the customer is aged 60 or more, decline it as a dormant reactivation, and don't check any further rules.",
+    )
+    assert r_deep is not None
+    assert r_deep.when == {
+        "all": [
+            {"fact": "event.customer.segment", "op": "eq", "value": "ELDERLY"},
+            {"fact": "event.rail", "op": "eq", "value": "RTGS"},
+            {
+                "not": {
+                    "any": [
+                        {"any": []},
+                        {"not": {"fact": "event.customer.age_band", "op": "eq", "value": "60+"}},
+                    ]
+                }
+            },
+        ]
+    }
+
+
+def test_group_headers_with_hold_and_participial_counting_clauses() -> None:
+    r_vel = parse_rule_deterministic(
+        "R-VEL",
+        10,
+        True,
+        "If the number of earlier outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 60 minutes before this event is at least 28, and the sum of amounts of earlier outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 60 minutes before this event, not counting this event, is at least 280000 Taka, hold it for the analysts as an account takeover, and don't check any further rules.",
+    )
+    assert r_vel is not None
+    assert r_vel.when == {
+        "all": [
+            {"fact": "f.out_cnt_60m", "op": "gte", "value": 28},
+            {"fact": "f.out_sum_60m", "op": "gte", "value": 280000},
+        ]
+    }
+
+    r_twins = parse_rule_deterministic(
+        "R-TWINS",
+        20,
+        True,
+        "If all of these hold: the number of different source accounts among earlier transfers to the same payee account in the 60 minutes before this event, not counting this event, is equal to 1, the number of different source accounts among transfers to the same payee account in the 60 minutes before this event, counting this event as well if it qualifies, is equal to 2, the sum of amounts of earlier outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 30 minutes before this event, not counting this event, is equal to 0, and the sum of amounts of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 30 minutes before this event, counting this event as well if it qualifies, is at least 1000, hold it for the analysts as mule activity, and keep checking the rest.",
+    )
+    assert r_twins is not None
+    assert r_twins.when == {
+        "all": [
+            {"fact": "f.payers_60m", "op": "eq", "value": 1},
+            {"fact": "f.senders_to_cp_60m", "op": "eq", "value": 2},
+            {"fact": "f.out_sum_30m", "op": "eq", "value": 0},
+            {"fact": "f.out_sum_30m_inc", "op": "gte", "value": 1000},
+        ]
+    }
+
+
+def test_keyword_mappings_new_device_senders_pct_monthly_hour_first_seen_days_and_embedded_filters() -> None:
+    r_dev = parse_rule_deterministic(
+        "R-DEV",
+        10,
+        True,
+        'If the method of the latest earlier password reset of the same customer is equal to "SMS_OTP", and the new device after the latest earlier device change of the same customer is equal to "D-ATTACK", decline it as an account takeover, freeze the account, and don\'t check any further rules.',
+    )
+    assert r_dev is not None
+    assert r_dev.when == {
+        "all": [
+            {"fact": "f.last_reset_method", "op": "eq", "value": "SMS_OTP"},
+            {"fact": "f.new_device", "op": "eq", "value": "D-ATTACK"},
+        ]
+    }
+
+    r_mule = parse_rule_deterministic(
+        "R-MULE",
+        10,
+        True,
+        "If the number of different source accounts among transfers to the same payee account in the 15 minutes before this event, counting this event as well if it qualifies, is at least 3, decline it as mule activity, and don't check any further rules.",
+    )
+    assert r_mule is not None
+    assert r_mule.when == {"fact": "f.senders_15m", "op": "gte", "value": 3}
+
+    r_misc = parse_rule_deterministic(
+        "R-MISC",
+        10,
+        True,
+        "If all of these hold: the hour on a clock in Dhaka when this event happened is equal to 0, the amount as a percentage of the customer's monthly average outgoing amount is equal to 66, the number of days on a calendar in Dhaka since this customer first paid this payee is equal to 1, and the number of earlier card payments of at most 100 Taka on the same card in the 10 minutes before this event is equal to 0, hold it for the analysts as card testing, and keep checking the rest.",
+    )
+    assert r_misc is not None
+    assert r_misc.when == {
+        "all": [
+            {"fact": "txn.hour", "op": "eq", "value": 0},
+            {"fact": "txn.amount_pct_of_monthly_avg", "op": "eq", "value": 66},
+            {"fact": "counterparty.first_seen_days", "op": "eq", "value": 1},
+            {"fact": "f.small_card_10m", "op": "eq", "value": 0},
+        ]
+    }
+
+
+def test_strict_keyword_validation_rejects_hallucinated_llm_facts() -> None:
+    assert validate_ast_condition(
+        {"fact": "f.out_cnt_60m", "op": "gte", "value": 2}, strict_keywords=True
+    )
+    assert validate_ast_condition(
+        {"fact": "f.__unknown__", "op": "gte", "value": 1}, strict_keywords=True
+    )
+    # Hallucinated/non-table names must be rejected in strict mode
+    assert not validate_ast_condition(
+        {"fact": "f.out_count_60m", "op": "gte", "value": 2}, strict_keywords=True
+    )
+    assert not validate_ast_condition(
+        {"fact": "event.counterparty.is_new", "op": "eq", "value": True}, strict_keywords=True
+    )
+    assert not validate_ast_condition(
+        {"fact": "event.amount", "op": "gte", "value": "50000"}, strict_keywords=True
+    )

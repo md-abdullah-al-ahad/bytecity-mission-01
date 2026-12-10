@@ -1,0 +1,607 @@
+{
+ "night": "H-05",
+ "path": "main",
+ "waves": [],
+ "saved_reference": null,
+ "saved_if_answered": null,
+ "night_taka": null,
+ "deliveries": [
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:50:00+06:00",
+    "received_at": "2026-12-10T22:50:00+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:50:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 2,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-501",
+       "customer_id": "C-501",
+       "balance": 5000000000
+      },
+      {
+       "account_id": "A-502",
+       "customer_id": "C-502",
+       "balance": 30000
+      },
+      {
+       "account_id": "A-503",
+       "customer_id": "C-503",
+       "balance": 5000
+      }
+     ],
+     "rules": {
+      "version": "R-H05",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "R-CONF",
+        "priority": 5,
+        "enabled": true,
+        "text": "If whether the bank's analysts have confirmed this payee as a fraudster is equal to true, decline it as mule activity, freeze the account, and don't check any further rules."
+       },
+       {
+        "id": "R-64B",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is at least 3000000000 Taka, decline it as an account takeover, freeze the account, and don't check any further rules."
+       },
+       {
+        "id": "R-HOLD",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the amount is at least 10000 Taka, and the number of earlier outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 15 minutes before this event is at least 0, hold it for the analysts as an account takeover, and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:51:00+06:00",
+    "received_at": "2026-12-10T22:51:00+06:00",
+    "customer": {
+     "id": "C-501",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 1000000000,
+     "home_geo": "Dhaka",
+     "account_age_days": 2000,
+     "last_active_days": 1
+    },
+    "account_id": "A-501",
+    "amount": 6000000000,
+    "rail": "RTGS",
+    "device_id": "D-501",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-901",
+     "bank": "Sonali",
+     "name": "Mega",
+     "first_seen": null
+    },
+    "memo": "overdraft attempt"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 5000000000,
+    "explanation": "DECLINE due to insufficient funds (5000000000 < 6000000000)."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 3,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:52:00+06:00",
+    "received_at": "2026-12-10T22:52:00+06:00",
+    "customer": {
+     "id": "C-501",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 1000000000,
+     "home_geo": "Dhaka",
+     "account_age_days": 2000,
+     "last_active_days": 1
+    },
+    "account_id": "A-501",
+    "amount": 2500000000,
+    "rail": "INTERNAL",
+    "device_id": "D-501",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-503",
+     "bank": "Byte City Bank",
+     "name": "C3",
+     "first_seen": null
+    },
+    "memo": "internal held"
+   },
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 2500000000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "f.out_count_15m": 1
+    },
+    "explanation": "HOLD by R-HOLD (ACCOUNT_TAKEOVER); facts: counterparty.confirmed_fraud=false, f.out_count_15m=1."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 4,
+    "type": "BILL_PAY",
+    "ts": "2026-12-10T22:53:00+06:00",
+    "received_at": "2026-12-10T22:53:00+06:00",
+    "customer": {
+     "id": "C-503",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 40000,
+     "home_geo": "Khulna",
+     "account_age_days": 400,
+     "last_active_days": 2
+    },
+    "account_id": "A-503",
+    "amount": 10000,
+    "biller_category": "GAS"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 5000,
+    "explanation": "DECLINE due to insufficient funds (5000 < 10000)."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 5,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:54:00+06:00",
+    "received_at": "2026-12-10T22:54:00+06:00",
+    "customer": {
+     "id": "C-502",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 50000,
+     "home_geo": "Dhaka",
+     "account_age_days": 600,
+     "last_active_days": 1
+    },
+    "account_id": "A-502",
+    "amount": 15000,
+    "rail": "NPSB",
+    "device_id": "D-502",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-FRAUD-1",
+     "bank": "EBL",
+     "name": "Mule1",
+     "first_seen": null
+    },
+    "memo": "hold 2 of 2"
+   },
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 15000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "f.out_count_15m": 0
+    },
+    "explanation": "HOLD by R-HOLD (ACCOUNT_TAKEOVER); facts: counterparty.confirmed_fraud=false, f.out_count_15m=0."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 6,
+    "type": "ANALYST_VERDICT",
+    "ts": "2026-12-10T22:55:00+06:00",
+    "received_at": "2026-12-10T22:55:00+06:00",
+    "ref_seq": 5,
+    "verdict": "FRAUD"
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 7,
+    "type": "ANALYST_VERDICT",
+    "ts": "2026-12-10T22:56:00+06:00",
+    "received_at": "2026-12-10T22:56:00+06:00",
+    "ref_seq": 5,
+    "verdict": "LEGIT"
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 8,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:59:55+06:00",
+    "received_at": "2026-12-10T23:00:04+06:00",
+    "customer": {
+     "id": "C-502",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 50000,
+     "home_geo": "Dhaka",
+     "account_age_days": 600,
+     "last_active_days": 1
+    },
+    "account_id": "A-502",
+    "amount": 12000,
+    "rail": "NPSB",
+    "device_id": "D-502",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-FRAUD-2",
+     "bank": "EBL",
+     "name": "Mule2",
+     "first_seen": null
+    },
+    "memo": "hour 22 overflow"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 18000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "f.out_count_15m": 1
+    },
+    "explanation": "APPROVE by R-HOLD (HOLD_CAPACITY_EXCEEDED); facts: counterparty.confirmed_fraud=false, f.out_count_15m=1."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 9,
+    "type": "ANALYST_VERDICT",
+    "ts": "2026-12-10T23:00:05+06:00",
+    "received_at": "2026-12-10T23:00:05+06:00",
+    "ref_seq": 8,
+    "verdict": "FRAUD"
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 10,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T23:00:10+06:00",
+    "received_at": "2026-12-10T23:00:10+06:00",
+    "customer": {
+     "id": "C-502",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 50000,
+     "home_geo": "Dhaka",
+     "account_age_days": 600,
+     "last_active_days": 1
+    },
+    "account_id": "A-502",
+    "amount": 10000,
+    "rail": "NPSB",
+    "device_id": "D-502",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-CLEAN",
+     "bank": "BRAC",
+     "name": "Clean",
+     "first_seen": null
+    },
+    "memo": "hour 23 fresh hold"
+   },
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 8000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "f.out_count_15m": 2
+    },
+    "explanation": "HOLD by R-HOLD (ACCOUNT_TAKEOVER); facts: counterparty.confirmed_fraud=false, f.out_count_15m=2."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 11,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T23:01:00+06:00",
+    "received_at": "2026-12-10T23:01:00+06:00",
+    "customer": {
+     "id": "C-502",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 50000,
+     "home_geo": "Dhaka",
+     "account_age_days": 600,
+     "last_active_days": 1
+    },
+    "account_id": "A-502",
+    "amount": 1000,
+    "rail": "NPSB",
+    "device_id": "D-502",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-FRAUD-2",
+     "bank": "EBL",
+     "name": "Mule2",
+     "first_seen": null
+    },
+    "memo": "hits confirmed fraud"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "R-CONF"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-502"
+     }
+    ],
+    "balance_after": 8000,
+    "facts": {
+     "counterparty.confirmed_fraud": true,
+     "f.out_count_15m": 3
+    },
+    "explanation": "DECLINE by R-CONF (MULE_ACTIVITY); facts: counterparty.confirmed_fraud=true, f.out_count_15m=3."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 12,
+    "type": "MFS_CASHOUT",
+    "ts": "2026-12-10T23:02:00+06:00",
+    "received_at": "2026-12-10T23:02:00+06:00",
+    "customer": {
+     "id": "C-502",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 50000,
+     "home_geo": "Dhaka",
+     "account_age_days": 600,
+     "last_active_days": 1
+    },
+    "account_id": "A-502",
+    "amount": 999999,
+    "agent_id": "AG-502",
+    "geo": "Dhaka",
+    "memo": "frozen beats insufficient"
+   },
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 8000,
+    "explanation": "DECLINE because account A-502 is frozen."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 13,
+    "type": "REMITTANCE_IN",
+    "ts": "2026-12-10T23:03:00+06:00",
+    "received_at": "2026-12-10T23:03:00+06:00",
+    "customer": {
+     "id": "C-502",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 50000,
+     "home_geo": "Dhaka",
+     "account_age_days": 600,
+     "last_active_days": 1
+    },
+    "account_id": "A-502",
+    "amount": 25000,
+    "source_country": "MY"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 33000,
+    "explanation": "APPROVE incoming REMITTANCE_IN credit of 25000 Taka."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 14,
+    "type": "ANALYST_VERDICT",
+    "ts": "2026-12-10T23:04:00+06:00",
+    "received_at": "2026-12-10T23:04:00+06:00",
+    "ref_seq": 3,
+    "verdict": "LEGIT"
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 15,
+    "type": "BILL_PAY",
+    "ts": "2026-12-10T23:05:00+06:00",
+    "received_at": "2026-12-10T23:05:00+06:00",
+    "customer": {
+     "id": "C-503",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 40000,
+     "home_geo": "Khulna",
+     "account_age_days": 400,
+     "last_active_days": 2
+    },
+    "account_id": "A-503",
+    "amount": 5000,
+    "biller_category": "ELECTRICITY"
+   },
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 2500000000,
+    "facts": {
+     "counterparty.confirmed_fraud": null,
+     "f.out_count_15m": 1
+    },
+    "explanation": "APPROVE by default (NONE); facts: counterparty.confirmed_fraud=null, f.out_count_15m=1."
+   }
+  },
+  {
+   "wave": "seq",
+   "event": {
+    "session_id": "S-H05-LEDGER",
+    "seq": 16,
+    "type": "SESSION_END",
+    "ts": "2026-12-10T23:10:00+06:00",
+    "received_at": "2026-12-10T23:10:00+06:00"
+   },
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}
