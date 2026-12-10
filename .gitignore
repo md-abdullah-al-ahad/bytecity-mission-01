@@ -9,3 +9,4 @@ __pycache__/
 *.key
 docs/
 .DS_Store
+.superpowers/
